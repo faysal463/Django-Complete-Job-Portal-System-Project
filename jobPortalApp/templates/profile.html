@@ -1,0 +1,21 @@
+{% extends "master/base.html" %}
+{% block content %}
+<h1>User Profile</h1>
+
+<h4>Name: {{request.user.display_name}}</h4>
+<h4>Email: {{request.user.email}}</h4>
+<h4>User Type: {{request.user.user_type}}</h4>
+{% if request.user.user_type == 'Recruiter' %}
+<h4>Company: {{request.user.recruiter_profile.company_name}}</h4>
+<img src="{{request.user.recruiter_profile.logo.url}}" alt="" class="rounded" style="height: 90px; width: 90px; ;">
+
+{% else %}
+<h4>Skills: {{request.user.seeker_profile.skill_set}}</h4>
+<img src="{{request.user.seeker_profile.profile_image.url}}" alt="" class="rounded" style="height: 90px; width: 90px; ;">
+{% endif %}
+
+
+<a href="{% url "updateProfile_view" %}" class="btn btn-primary">Update Profile</a>
+
+
+{% endblock content %}
